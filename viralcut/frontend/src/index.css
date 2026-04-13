@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg-base: #080b10;
+  --bg-surface: #0e1117;
+  --bg-elevated: #151b24;
+  --bg-card: #1a2333;
+  --border: #1f2d3d;
+  --border-bright: #2a3f57;
+  --text-primary: #e8edf5;
+  --text-secondary: #7a93b0;
+  --text-muted: #3d5268;
+  --accent: #00d4ff;
+  --accent-dim: rgba(0, 212, 255, 0.12);
+  --accent-glow: rgba(0, 212, 255, 0.35);
+  --red: #ff3b5c;
+  --orange: #ff7c35;
+  --green: #00e5a0;
+  --purple: #8b5cf6;
+  --yellow: #ffd700;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; background: var(--bg-base); color: var(--text-primary); font-family: "Syne", sans-serif; overflow: hidden; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 12px var(--accent-glow); } 50% { box-shadow: 0 0 28px var(--accent-glow), 0 0 48px var(--accent-dim); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes zoom-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-3px) rotate(-0.5deg); } 40% { transform: translateX(3px) rotate(0.5deg); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+@keyframes meme-pop { 0% { transform: scale(0.5) rotate(-5deg); opacity: 0; } 60% { transform: scale(1.1) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+@keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ticker-slide { 0% { opacity: 0; transform: translateY(8px); } 10%, 90% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-8px); } }
+
+.animate-fade-up { animation: fade-up 0.4s ease forwards; }
+.animate-shimmer { background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+.animate-zoom { animation: zoom-pulse 2s ease-in-out infinite; }
+.animate-shake { animation: shake 0.5s ease-in-out infinite; }
+.animate-meme-pop { animation: meme-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-flash { animation: flash 0.3s ease; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 3s linear infinite; }
